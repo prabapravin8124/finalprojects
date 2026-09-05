@@ -1,5 +1,9 @@
 from django.shortcuts import render, redirect
+from django.http import JsonResponse
 from .models import Order 
+
+
+
 
 def vivo (request):
     return render(request,"vivo/project.html")
@@ -33,7 +37,7 @@ def orderpage3(request):
 def orderpage4(request):
     return render(request, "vivo/orderpage3.html")
 
-def orderpage5(request):
+def orderpage51(request):
     return render(request, "vivo/orderpage4.html")
 
 def orderpage5(request):
@@ -308,7 +312,6 @@ def signup(request):
         username = request.POST['username']
         email = request.POST['email']
         password = request.POST['password1']
-
         User.objects.create_user(
             username=username,
             email=email,
@@ -323,18 +326,34 @@ def login_view(request):
     if request.method == "POST":
         username = request.POST['username']
         password = request.POST['password']
-
         user = authenticate(
             request,
             username=username,
             password=password
         )
-
         if user:
             login(request, user)
             return redirect('home')
-
     # return render(request, 'login.html')
     return render(request, 'vivo/login.html')
 
+
+
+
+def order_api(request):
+    orders = Order.objects.all()
+
+    data = []
+
+    for order in orders:
+        data.append({
+            "id": order.id,
+            "name": order.name,
+            "email": order.email,
+            "phone": order.phone,
+            "qty": order.qty,
+            "address": order.address
+        })
+
+    return JsonResponse(data, safe=False)
 

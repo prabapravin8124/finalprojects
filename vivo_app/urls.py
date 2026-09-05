@@ -1,5 +1,7 @@
 from django.urls import path
 from vivo_app import views
+from django.urls import path
+from . import views
 
 urlpatterns = [
     path("project",views.vivo,name="project"),
@@ -12,7 +14,7 @@ urlpatterns = [
     path("one/",views.one,name="order1"),
     path("order2/", views.orderpage2, name="order2"),
     path("order3/",views.orderpage3,name="order3"),
-    path("order4/",views.orderpage4,name="order4"),
+    path("order4/",views.orderpage51,name="order4"),
     path("order5/",views.orderpage5,name="order5"),
     path("order6/",views.orderpage6,name="order6"),
     path("single/", views.single, name="single"),
@@ -91,14 +93,17 @@ urlpatterns = [
     path("shophome20/", views.shophome20, name="shophome20"),
     path("os/", views.os, name="os"),
     path("new/", views.new, name="new"),
-    
    path("signup/", views.signup, name="signup"),
    path("", views.login_view, name="login"),
-    
-    
-    
-    
-    
+   
+   
+   
+   
+   path("api/orders/", views.order_api, name="order_api"),
+   
+
+   
+
     
     
     
